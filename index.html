@@ -187,6 +187,113 @@
       color: #64748b;
       margin-top: 32px;
     }
+    .premium-dialog {
+      position: fixed;
+      inset: 0;
+      width: calc(100% - 24px);
+      max-width: 450px;
+      max-height: calc(100% - 24px);
+      margin: auto;
+      padding: 24px;
+      overflow: auto;
+      border: 2px solid #22c55e;
+      border-radius: 18px;
+      background: #161a20;
+      color: #f3f4f6;
+      text-align: center;
+    }
+    .premium-dialog::backdrop {
+      background: rgba(0, 0, 0, .78);
+    }
+    .premium-close {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .premium-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .premium-price {
+      color: #4ade80;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .premium-benefits {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: #222830;
+      text-align: left;
+    }
+    .premium-benefits h3 {
+      margin-bottom: 8px;
+      color: #4ade80;
+      font-size: 13px;
+    }
+    .premium-benefits ul {
+      display: grid;
+      gap: 6px;
+      list-style: none;
+    }
+    .premium-benefits li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .premium-benefits li span {
+      display: inline-grid;
+      flex: 0 0 19px;
+      width: 19px;
+      height: 19px;
+      place-items: center;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .premium-dialog .btn {
+      padding: 12px 10px;
+      font-size: 15px;
+      box-shadow: none;
+    }
+    .premium-dialog .premium-basic {
+      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+      background: transparent;
+      color: #f3f4f6;
+      font-weight: 600;
+    }
+    .premium-dialog .premium-basic:hover {
+      background: #222830;
+    }
+    .premium-dialog :focus-visible,
+    #abrir-premium:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+    #abrir-premium {
+      border: 0;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -280,7 +387,7 @@
       <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 18px;">
         Pagamento único via Pix • Receba na hora sem espera
       </p>
-      <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9310" target="_blank" class="btn">COMPRAR AGORA</a>
+      <button type="button" class="btn" id="abrir-premium" aria-haspopup="dialog" aria-controls="oferta-premium">COMPRAR AGORA</button>
       <p class="micro-info" style="margin-bottom: 0;">⚡ Enviado imediatamente após o pagamento</p>
     </div>
 
@@ -302,5 +409,35 @@
 
   </div>
 
+  <dialog class="premium-dialog" id="oferta-premium" aria-labelledby="titulo-premium">
+    <form method="dialog">
+      <button type="submit" class="premium-close" aria-label="Fechar oferta" autofocus>×</button>
+    </form>
+    <p class="premium-badge">UPGRADE PREMIUM</p>
+    <h2 id="titulo-premium">Pacote Premium</h2>
+    <p class="premium-price">R$ 10,00</p>
+    <p>Acesso direto</p>
+
+    <div class="premium-benefits">
+      <h3>O QUE VOCÊ LEVA:</h3>
+      <ul>
+        <li><span aria-hidden="true">✓</span>PROJETO GRAU 2 ATUALIZADO</li>
+        <li><span aria-hidden="true">✓</span>NOVA VERSÃO MOTO WHEELIE 3D (v0.119)</li>
+        <li><span aria-hidden="true">✓</span>NOVA VERSÃO ELITE AUTO BRASIL (v1.7)</li>
+        <li><span aria-hidden="true">✓</span>Link direto (sem encurtadores ou anuncios)</li>
+        <li><span aria-hidden="true">✓</span>Tutorial passo a passo (video)</li>
+        <li><span aria-hidden="true">✓</span>APK + DATA + OBB (Completo)</li>
+      </ul>
+    </div>
+
+    <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9323" target="_blank" rel="noopener" class="btn" id="checkout-premium">QUERO O PREMIUM POR R$10</a>
+    <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9310" target="_blank" rel="noopener" class="btn premium-basic">Quero só o Projeto Grau 2 por R$5</a>
+  </dialog>
+  <script>
+    const abrirPremium = document.getElementById('abrir-premium');
+    const ofertaPremium = document.getElementById('oferta-premium');
+
+    abrirPremium.addEventListener('click', () => ofertaPremium.showModal());
+  </script>
 </body>
 </html>
