@@ -141,36 +141,6 @@
       margin-bottom: 4px;
       font-size: 13px;
     }
-    .oferta {
-      background: linear-gradient(180deg, #17201b 0%, #111418 100%);
-      border: 2px solid #22c55e;
-      border-radius: 14px;
-      padding: 26px 20px;
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .oferta .card {
-      text-align: left;
-    }
-    .oferta .card h2 {
-      margin-bottom: 8px;
-    }
-    .oferta .lista li {
-      padding: 2px 0;
-      border-bottom: 0;
-      line-height: 1.3;
-    }
-    .preco-de {
-      font-size: 14px;
-      color: #94a3b8;
-      text-decoration: line-through;
-    }
-    .preco-por {
-      font-size: 42px;
-      font-weight: 900;
-      color: #4ade80;
-      margin: 4px 0 8px;
-    }
     .faq h3 {
       font-size: 15px;
       color: #ffffff;
@@ -187,112 +157,104 @@
       color: #64748b;
       margin-top: 32px;
     }
-    .premium-dialog {
-      position: fixed;
-      inset: 0;
-      width: calc(100% - 24px);
-      max-width: 450px;
-      max-height: calc(100% - 24px);
-      margin: auto;
-      padding: 24px;
-      overflow: auto;
-      border: 2px solid #22c55e;
-      border-radius: 18px;
-      background: #161a20;
-      color: #f3f4f6;
+    .ofertas {
+      margin-bottom: 28px;
+      scroll-margin-top: 24px;
+    }
+    .ofertas-titulo {
+      margin-bottom: 28px;
       text-align: center;
+      font-size: clamp(24px, 5vw, 36px);
+      font-style: italic;
+      font-weight: 900;
+      line-height: 1.15;
     }
-    .premium-dialog::backdrop {
-      background: rgba(0, 0, 0, .78);
+    .ofertas-titulo span { color: #4ade80; }
+    .ofertas-titulo::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 3px;
+      margin: 12px auto 0;
+      border-radius: 2px;
+      background: #22c55e;
     }
-    .premium-close {
+    .ofertas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .plano {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 18px 18px;
+      border: 1px solid #292d32;
+      border-radius: 16px;
+      background: #141619;
+    }
+    .plano-premium {
+      border-color: #22c55e;
+      background: linear-gradient(160deg, #17221b, #111412 72%);
+    }
+    .plano-selo {
       position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 24px;
-      cursor: pointer;
-    }
-    .premium-badge {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 5px 14px;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 3px 12px;
       border-radius: 999px;
       background: #22c55e;
       color: #052e16;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .premium-price {
-      color: #4ade80;
-      font-size: 42px;
+      font-size: 11px;
       font-weight: 900;
-      line-height: 1.1;
+      white-space: nowrap;
     }
-    .premium-benefits {
-      margin: 16px 0;
-      padding: 14px;
-      border-radius: 12px;
-      background: #222830;
-      text-align: left;
-    }
-    .premium-benefits h3 {
-      margin-bottom: 8px;
-      color: #4ade80;
-      font-size: 13px;
-    }
-    .premium-benefits ul {
-      display: grid;
-      gap: 6px;
-      list-style: none;
-    }
-    .premium-benefits li {
+    .plano h3 {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 7px;
+      color: #cbd5e1;
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+    .plano h3 svg {
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+    }
+    .plano-preco {
+      margin-top: 8px;
+      color: #fff;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .plano-preco span { font-size: 17px; }
+    .plano-premium h3, .plano-premium .plano-preco { color: #4ade80; }
+    .plano-pagamento { color: #b7c0ca; font-size: 13px; }
+    .plano-beneficios {
+      display: grid;
+      gap: 7px;
+      margin: 18px 0 22px;
+      list-style: none;
+      color: #e2e8f0;
       font-size: 14px;
     }
-    .premium-benefits li span {
-      display: inline-grid;
-      flex: 0 0 19px;
-      width: 19px;
-      height: 19px;
-      place-items: center;
-      border-radius: 50%;
-      background: #22c55e;
-      color: #052e16;
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1;
-    }
-    .premium-dialog .btn {
-      padding: 12px 10px;
-      font-size: 15px;
+    .plano-beneficios li { display: flex; gap: 8px; }
+    .plano-beneficios li span { color: #4ade80; }
+    .plano .btn {
+      margin-top: auto;
+      padding: 13px 8px;
+      font-size: 14px;
       box-shadow: none;
     }
-    .premium-dialog .premium-basic {
-      margin-top: 8px;
-      border: 1px solid #cbd5e1;
-      background: transparent;
-      color: #f3f4f6;
-      font-weight: 600;
-    }
-    .premium-dialog .premium-basic:hover {
-      background: #222830;
-    }
-    .premium-dialog :focus-visible,
-    #abrir-premium:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 3px;
-    }
-    #abrir-premium {
-      border: 0;
-      cursor: pointer;
+    .plano-basico .btn { background: #262a2e; color: #fff; }
+    .plano-basico .btn:hover { background: #363c42; }
+    .plano .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .ofertas-entrega { margin: 12px 0 0; }
+    @media (max-width: 560px) {
+      .ofertas-grid { grid-template-columns: 1fr; gap: 24px; }
     }
   </style>
 </head>
@@ -370,26 +332,49 @@
       </div>
     </div>
 
-    <div class="oferta" id="comprar">
-      <p style="font-weight: 700; color: #fff; margin-bottom: 6px;">ACESSO DIRETO + TUTORIAL DE INSTALAÇÃO</p>
-	   <div class="card">
-      <h2>O QUE VOCÊ LEVA:</h2>
-      <ul class="lista">
-        <li>✅ <strong>Link direto (sem encurtadores ou anuncios)</strong></li>
-        <li>✅ <strong>Tutorial passo a passo (video)</li>
-        <li>✅ <strong>APK + DATA + OBB (Completo)</li>
-        <li>✅ <strong>Nova manobra:</strong> movimento de cruzar a perna durante a pilotagem.</li>
-        <li>✅ <strong>Link Direto + Atualizações Futuras</strong></li>
-      </ul>
-    </div>
-      <p class="preco-de">De R$ 19,90 por apenas</p>
-      <div class="preco-por">R$ 5,00</div>
-      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 18px;">
-        Pagamento único via Pix • Receba na hora sem espera
-      </p>
-      <button type="button" class="btn" id="abrir-premium" aria-haspopup="dialog" aria-controls="oferta-premium">COMPRAR AGORA</button>
-      <p class="micro-info" style="margin-bottom: 0;">⚡ Enviado imediatamente após o pagamento</p>
-    </div>
+    <section class="ofertas" id="comprar" aria-labelledby="titulo-ofertas">
+      <h2 class="ofertas-titulo" id="titulo-ofertas">ESCOLHA SUA <span>OFERTA</span></h2>
+      <div class="ofertas-grid">
+        <article class="plano plano-basico">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2 3 14h8l-1 8 11-12h-8l1-8Z"/>
+            </svg>
+            BÁSICO
+          </h3>
+          <p class="plano-preco"><span>R$ </span>5</p>
+          <p class="plano-pagamento">Pagamento único</p>
+          <ul class="plano-beneficios">
+            <li><span aria-hidden="true">✓</span>Projeto Grau 2 atualizado</li>
+            <li><span aria-hidden="true">✓</span>APK + DATA + OBB (Completo)</li>
+            <li><span aria-hidden="true">✓</span>Link direto sem encurtadores ou anúncios</li>
+            <li><span aria-hidden="true">✓</span>Tutorial de instalação em vídeo</li>
+          </ul>
+          <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9310" target="_blank" rel="noopener" class="btn">COMPRAR BÁSICO POR R$5</a>
+        </article>
+        <article class="plano plano-premium">
+          <p class="plano-selo">MELHOR ESCOLHA</p>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 5 4 4 5-6 5 6 4-4-2 11H5L3 5ZM5 20h14"/>
+            </svg>
+            PACK COMPLETO
+          </h3>
+          <p class="plano-preco"><span>R$ </span>10</p>
+          <p class="plano-pagamento">Pagamento único</p>
+          <ul class="plano-beneficios">
+            <li><span aria-hidden="true">✓</span>Projeto Grau 2 atualizado</li>
+            <li><span aria-hidden="true">✓</span>APK + DATA + OBB (Completo)</li>
+            <li><span aria-hidden="true">✓</span>NOVO Moto Wheelie 3D v0.119</li>
+            <li><span aria-hidden="true">✓</span>NOVO Elite Auto Brasil v1.7</li>
+			<li><span aria-hidden="true">✓</span>Nova manobra de perna cruzada</li>
+			<li><span aria-hidden="true">✓</span>Atualizações futuras</li>
+          </ul>
+          <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9323" target="_blank" rel="noopener" class="btn">QUERO O PACK COMPLETO POR R$10</a>
+        </article>
+      </div>
+      <p class="micro-info ofertas-entrega">⚡ Enviado imediatamente após o pagamento</p>
+    </section>
 
     <div class="card faq">
       <h2>❓ Dúvidas Rápidas</h2>
@@ -409,35 +394,5 @@
 
   </div>
 
-  <dialog class="premium-dialog" id="oferta-premium" aria-labelledby="titulo-premium">
-    <form method="dialog">
-      <button type="submit" class="premium-close" aria-label="Fechar oferta" autofocus>×</button>
-    </form>
-    <p class="premium-badge">UPGRADE PREMIUM</p>
-    <h2 id="titulo-premium">Pacote Premium</h2>
-    <p class="premium-price">R$ 10,00</p>
-    <p>Acesso direto</p>
-
-    <div class="premium-benefits">
-      <h3>O QUE VOCÊ LEVA:</h3>
-      <ul>
-        <li><span aria-hidden="true">✓</span>PROJETO GRAU 2 ATUALIZADO</li>
-        <li><span aria-hidden="true">✓</span>NOVA VERSÃO MOTO WHEELIE 3D (v0.119)</li>
-        <li><span aria-hidden="true">✓</span>NOVA VERSÃO ELITE AUTO BRASIL (v1.7)</li>
-        <li><span aria-hidden="true">✓</span>Link direto (sem encurtadores ou anuncios)</li>
-        <li><span aria-hidden="true">✓</span>Tutorial passo a passo (video)</li>
-        <li><span aria-hidden="true">✓</span>APK + DATA + OBB (Completo)</li>
-      </ul>
-    </div>
-
-    <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9323" target="_blank" rel="noopener" class="btn" id="checkout-premium">QUERO O PREMIUM POR R$10</a>
-    <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9310" target="_blank" rel="noopener" class="btn premium-basic">Quero só o Projeto Grau 2 por R$5</a>
-  </dialog>
-  <script>
-    const abrirPremium = document.getElementById('abrir-premium');
-    const ofertaPremium = document.getElementById('oferta-premium');
-
-    abrirPremium.addEventListener('click', () => ofertaPremium.showModal());
-  </script>
 </body>
 </html>
