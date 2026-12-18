@@ -125,22 +125,67 @@
     }
     .depoimentos {
       display: grid;
-      gap: 12px;
+      grid-template-columns: 44px minmax(0, 420px) 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       margin-bottom: 28px;
     }
-    .dep {
-      background: #161a20;
-      border: 1px solid #262c36;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 14px;
+    .depoimentos-janela {
+      display: grid;
+      overflow: hidden;
+      border-radius: 12px;
     }
-    .dep strong {
-      color: #4ade80;
+    @media (min-width: 768px) {
+      .depoimentos {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+      }
+      .depoimentos-janela {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    .depoimentos-janela img {
       display: block;
-      margin-bottom: 4px;
-      font-size: 13px;
+      width: 100%;
+      height: auto;
     }
+    .depoimentos-janela img[hidden] { display: none; }
+    .depoimentos-seta {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #262c36;
+      border-radius: 50%;
+      background: #161a20;
+      color: #4ade80;
+      font: 30px/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .depoimentos-seta:hover { background: #222830; }
+    .depoimentos-seta:focus-visible {
+      outline: 2px solid #4ade80;
+      outline-offset: 2px;
+    }
+    .garantia {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(12px, 4vw, 24px);
+    }
+    .garantia-escudo {
+      display: grid;
+      place-items: center;
+      width: clamp(48px, 11vw, 76px);
+      aspect-ratio: 0.9;
+      padding-bottom: 8px;
+      clip-path: polygon(50% 0, 95% 13%, 95% 53%, 82% 76%, 50% 100%, 18% 76%, 5% 53%, 5% 13%);
+      background: #22c55e;
+      color: #052e16;
+      font-size: clamp(22px, 6vw, 34px);
+      font-weight: 900;
+    }
+    .garantia p + p { margin-top: 10px; }
+    .garantia-promessas { color: #4ade80; }
     .faq h3 {
       font-size: 15px;
       color: #ffffff;
@@ -273,19 +318,7 @@
     <p class="subheadline">
       Cansado de links falsos e encurtadores que não funcionam? Tenha o jogo mais atualizado do Brasil agora mesmo.
     </p>
-    <script src="https://fast.wistia.com/player.js" async></script>
-    <script src="https://fast.wistia.com/embed/bnkz3k2qqw.js" async type="module"></script>
-    <style>
-      wistia-player[media-id="bnkz3k2qqw"]:not(:defined) {
-        background: center / contain no-repeat url("https://fast.wistia.com/embed/medias/bnkz3k2qqw/swatch");
-        display: block;
-        filter: blur(5px);
-        padding-top: 177.78%;
-      }
-    </style>
-    <div style="max-width: 315px; margin: 0 auto 16px;">
-      <wistia-player media-id="bnkz3k2qqw" aspect="0.5625"></wistia-player>
-    </div>
+    <script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/84es7uobps.js" async type="module"></script><style>wistia-player[media-id='84es7uobps']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/84es7uobps/swatch'); display: block; filter: blur(5px); padding-top:100.0%; }</style> <wistia-player media-id="84es7uobps" aspect="1.0"></wistia-player>
 
     <a href="#comprar" class="btn">QUERO BAIXAR AGORA</a>
     <p class="micro-info">🔒 Entrega automática no seu celular + Tutorial fácil de instalação</p>
@@ -300,36 +333,25 @@
         <li>✅ <strong>Dinheiro Infinito:</strong> compre e tune qualquer moto na oficina sem limite</li>
         <li>✅ <strong>Todas as Motos Desbloqueadas:</strong> garagem 100% liberada desde o início</li>
         <li>✅ <strong>Clima de Natal na cidade:</strong> ruas decoradas com árvores, pisca-pisca e enfeites temáticos.</li>
-        <li>✅ <strong>Itens e visual natalino:</strong> gorro de Natal gratuito (para usar na cabeça ou no capacete), pisca-pisca de Natal para carros na oficina e uma roupa especial liberada por meio de um segredo natalino.</li>
+        <li>✅ <strong>Itens e visual natalino:</strong> gorro de Natal gratuito (para usar na cabeça ou no capacete)</li>
         <li>✅ <strong>Nova blitz:</strong> abordagem policial renovada com dublagem.</li>
-		<li>✅ <strong>Nova manobra:</strong> movimento de cruzar a perna durante a pilotagem.</li>
+		<li>✅ <strong>Nova manobra:</strong> perna cruzada</li>
 		<li>✅ <strong>Ajustes gerais:</strong> correções nas motos e no comportamento do piloto.</li>
         <li>✅ <strong>Link Direto + Atualizações Futuras:</strong></li>
       </ul>
     </div>
 
-    <h2 style="font-size: 20px; margin-bottom: 12px;">💬 Quem já baixou, aprovou:</h2>
-    <div class="depoimentos">
-      <div class="dep">
-        <strong>@AyslanBryan-h6k</strong>
-        “Mal atualizou e vcs já lançaram o mod!”
+    <h2 id="titulo-depoimentos" style="font-size: 20px; margin-bottom: 12px;">💬 Quem já baixou, aprovou:</h2>
+    <div class="depoimentos" role="region" aria-labelledby="titulo-depoimentos">
+      <button type="button" class="depoimentos-seta" data-direcao="-1" aria-label="Depoimento anterior">‹</button>
+      <div class="depoimentos-janela" aria-live="polite">
+        <img src="./whatsapp-chat.png" width="760" height="820" alt="Depoimento sobre a qualidade do jogo e a instalação rápida.">
+        <img src="./whatsapp-chat%20(2).png" width="760" height="820" alt="Conversa sobre acesso a futuras atualizações pelo grupo." hidden>
+        <img src="./whatsapp-chat%20(3).png" width="760" height="820" alt="Depoimento sobre o jogo rodar bem no celular e sobre a experiência com o mod menu." hidden>
+        <img src="./whatsapp-chat%20(4).png" width="760" height="820" alt="Depoimento de quem comprou e instalou o jogo sem dificuldades." hidden>
+        <img src="./whatsapp-chat%20(5).png" width="760" height="820" alt="Conversa de quem comprou o plano mais barato." hidden>
       </div>
-      <div class="dep">
-        <strong>@Blek44-q2g</strong>
-        “Aí sim, continua trazendo as atualizações aí que ajuda nois, tmj!”
-      </div>
-      <div class="dep">
-        <strong>@miniguelgrauu</strong>
-        “Top demais meu mano! Ajuda muito!”
-      </div>
-      <div class="dep">
-        <strong>@RaphaelSacramento-y2s</strong>
-        “Graças a Deus atualizou! Finalmente atualização!”
-      </div>
-      <div class="dep">
-        <strong>@Serginhocosta122</strong>
-        “Rapaz tu faz vídeo e traz muito rápido em!”
-      </div>
+      <button type="button" class="depoimentos-seta" data-direcao="1" aria-label="Próximo depoimento">›</button>
     </div>
 
     <section class="ofertas" id="comprar" aria-labelledby="titulo-ofertas">
@@ -342,7 +364,7 @@
             </svg>
             BÁSICO
           </h3>
-          <p class="plano-preco"><span>R$ </span>5</p>
+          <p class="plano-preco"><span>R$ </span>4,99</p>
           <p class="plano-pagamento">Pagamento único</p>
           <ul class="plano-beneficios">
             <li><span aria-hidden="true">✓</span>Projeto Grau 2 atualizado</li>
@@ -350,7 +372,7 @@
             <li><span aria-hidden="true">✓</span>Link direto sem encurtadores ou anúncios</li>
             <li><span aria-hidden="true">✓</span>Tutorial de instalação em vídeo</li>
           </ul>
-          <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9310" target="_blank" rel="noopener" class="btn">COMPRAR BÁSICO POR R$5</a>
+          <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9310" target="_blank" rel="noopener" class="btn">COMPRAR O BÁSICO</a>
         </article>
         <article class="plano plano-premium">
           <p class="plano-selo">MELHOR ESCOLHA</p>
@@ -360,7 +382,7 @@
             </svg>
             PACK COMPLETO
           </h3>
-          <p class="plano-preco"><span>R$ </span>10</p>
+          <p class="plano-preco"><span>R$ </span>9,99</p>
           <p class="plano-pagamento">Pagamento único</p>
           <ul class="plano-beneficios">
             <li><span aria-hidden="true">✓</span>Projeto Grau 2 atualizado</li>
@@ -370,10 +392,20 @@
 			<li><span aria-hidden="true">✓</span>Nova manobra de perna cruzada</li>
 			<li><span aria-hidden="true">✓</span>Atualizações futuras</li>
           </ul>
-          <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9323" target="_blank" rel="noopener" class="btn">QUERO O PACK COMPLETO POR R$10</a>
+          <a href="https://loja.ofertasnamedida.com.br/?add-to-cart=9323" target="_blank" rel="noopener" class="btn">QUERO O PACK COMPLETO</a>
         </article>
       </div>
       <p class="micro-info ofertas-entrega">⚡ Enviado imediatamente após o pagamento</p>
+    </section>
+
+    <section class="card garantia" aria-labelledby="titulo-garantia">
+      <div class="garantia-escudo" aria-hidden="true">15</div>
+      <div>
+        <h2 id="titulo-garantia">15 DIAS DE GARANTIA ABSOLUTA</h2>
+        <p>Você está protegido pela Garantia Absoluta de <strong>15 dias para jogar e testar sem compromisso</strong>.</p>
+        <p>Se por qualquer motivo você achar que o jogo não é pra você, basta solicitar o reembolso dentro desse prazo.</p>
+        <p class="garantia-promessas"><strong>Sem burocracia.<br>Sem perguntas.<br>Sem dor de cabeça.</strong></p>
+      </div>
     </section>
 
     <div class="card faq">
@@ -388,11 +420,60 @@
       <p>Assim que o Pix for aprovado, a página libera o botão de download na hora e você também recebe acesso no seu e-mail/WhatsApp.</p>
     </div>
 
+    <p style="margin-bottom: 10px; text-align: center; font-weight: 700;">Garanta agora seu jogo</p>
+    <a href="#comprar" class="btn">QUERO BAIXAR AGORA</a>
+
     <footer>
       Projeto Grau 2 v1.0.16 Mod APK • Suporte via WhatsApp
     </footer>
 
   </div>
 
+  <script>
+    const depoimentos = document.querySelector('.depoimentos');
+    const janelaDepoimentos = depoimentos.querySelector('.depoimentos-janela');
+    const imagens = Array.from(depoimentos.querySelectorAll('img'));
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const telaLarga = window.matchMedia('(min-width: 768px)');
+    let atual = 0;
+
+    function mostrarImagens() {
+      const proxima = (atual + 1) % imagens.length;
+      imagens.forEach((imagem, indice) => {
+        imagem.hidden = indice !== atual && !(telaLarga.matches && indice === proxima);
+        imagem.style.order = indice === atual ? '0' : '1';
+      });
+    }
+
+    function deslizar(direcao) {
+      atual = (atual + direcao + imagens.length) % imagens.length;
+      mostrarImagens();
+
+      if (!reduzirMovimento.matches) {
+        janelaDepoimentos.animate(
+          [{ opacity: 0.65, transform: 'translateX(' + (direcao * 8) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }],
+          { duration: 320, easing: 'ease-out' }
+        );
+      }
+    }
+
+    mostrarImagens();
+    telaLarga.addEventListener('change', mostrarImagens);
+
+    function avancarAutomaticamente() {
+      if (!reduzirMovimento.matches && !document.hidden && !depoimentos.matches(':hover, :focus-within')) {
+        deslizar(1);
+      }
+    }
+
+    let temporizador = window.setInterval(avancarAutomaticamente, 5000);
+    depoimentos.querySelectorAll('.depoimentos-seta').forEach((seta) => {
+      seta.addEventListener('click', () => {
+        deslizar(Number(seta.dataset.direcao));
+        window.clearInterval(temporizador);
+        temporizador = window.setInterval(avancarAutomaticamente, 5000);
+      });
+    });
+  </script>
 </body>
 </html>
